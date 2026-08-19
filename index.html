@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="희망 번호 3개와 랜덤 번호 3개로 로또 번호를 만드는 생성기" />
+    <title>반반 로또 번호 생성기</title>
+    <link rel="stylesheet" href="styles.css?v=3" />
+    <script src="lotto-core.js?v=3" defer></script>
+    <script src="app.js?v=3" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div class="brand-mark" aria-hidden="true">🍀</div>
+        <div>
+          <p class="eyebrow">LOTTO 6/45</p>
+          <h1>반은 희망으로,<br /><span>반은 행운으로.</span></h1>
+          <p class="intro">희망하는 숫자 3개를 선택하면 나머지 3개는 무작위로 채워드려요.</p>
+        </div>
+      </header>
+
+      <section class="generator-card" aria-labelledby="selector-title">
+        <div class="section-heading">
+          <div><p class="step-label">STEP 1</p><h2 id="selector-title">희망번호 선택</h2></div>
+          <p id="selection-progress" class="selection-progress" aria-live="polite">희망번호를 선택해주세요 <strong>0/3</strong></p>
+        </div>
+        <div class="selected-summary" aria-label="현재 선택한 희망번호">
+          <span class="summary-title">선택한 번호</span>
+          <div id="selected-slots" class="selected-slots">
+            <span class="empty-slot">—</span><span class="empty-slot">—</span><span class="empty-slot">—</span>
+          </div>
+        </div>
+        <div id="number-grid" class="number-grid" aria-label="1부터 45까지 희망번호 선택"></div>
+        <p id="error-message" class="error-message" role="alert" aria-live="assertive"></p>
+
+        <div class="divider"></div>
+        <div class="quantity-section">
+          <div>
+            <p class="step-label">STEP 2</p><h2>구입 수량</h2>
+            <p class="field-hint">1게임부터 최대 100게임까지</p>
+          </div>
+          <div class="quantity-control">
+            <div class="stepper">
+              <button type="button" id="decrease" aria-label="구입 수량 줄이기">−</button>
+              <label><span class="sr-only">구입 수량</span><input id="quantity" type="number" inputmode="numeric" min="1" max="100" step="1" value="5" /></label>
+              <button type="button" id="increase" aria-label="구입 수량 늘리기">+</button>
+            </div>
+            <span class="unit">게임</span>
+          </div>
+        </div>
+        <button id="generate" class="generate-button" type="button" disabled><span aria-hidden="true">✦</span> 로또 번호 생성하기</button>
+      </section>
+
+      <section id="results-section" class="results-section" aria-labelledby="results-title" hidden>
+        <div class="results-heading">
+          <div><p class="eyebrow">YOUR LUCKY NUMBERS</p><h2 id="results-title">생성된 로또 번호</h2></div>
+          <button id="copy-all" class="outline-button compact" type="button">전체 복사</button>
+        </div>
+        <div class="legend" aria-label="번호 표시 안내">
+          <span><i class="legend-ball wish-mark"></i> 희망번호</span>
+          <span><i class="legend-ball random-mark"></i> 추천번호</span>
+        </div>
+        <ol id="results-list" class="results-list"></ol>
+        <div class="result-actions">
+          <button id="regenerate" class="regenerate-button" type="button"><span aria-hidden="true">↻</span> 같은 희망번호로 다시 뽑기</button>
+          <button id="reset" class="outline-button" type="button">처음부터 다시 선택</button>
+        </div>
+        <p class="notice">번호는 무작위로 생성되며 당첨을 보장하지 않습니다.</p>
+      </section>
+    </main>
+  </body>
+</html>
